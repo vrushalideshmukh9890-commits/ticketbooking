@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyBook — Find your next flight</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <a class="brand" href="#"><span class="brand-mark">✈</span> SkyBook</a>
+  <nav><a href="#search">Find flights</a><a href="#bookings">My bookings</a><a href="#how">How it works</a></nav>
+  <a class="nav-cta" href="#search">Book a flight <span>↗</span></a>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+      <h1>The world is<br><em>closer than ever.</em></h1>
+      <p>Discover new places, find your flight, and make your next trip happen.</p>
+      <a class="button button-light" href="#search">Explore flights <span>↓</span></a>
+    </div>
+    <div class="hero-note"><span class="note-dot"></span> YOUR NEXT ADVENTURE AWAITS</div>
+  </section>
+
+  <section id="search" class="search-section">
+    <div class="section-heading"><div><span class="eyebrow blue">PLAN YOUR TRIP</span><h2>Where to next?</h2></div><p>Simple booking. Smooth journeys.</p></div>
+    <form id="searchForm" class="search-card">
+      <label>From <select id="fromCity"><option value="">Any departure</option></select></label>
+      <span class="swap-icon">↔</span>
+      <label>To <select id="toCity"><option value="">Any destination</option></select></label>
+      <label>Travel date <input id="travelDate" type="date"></label>
+      <button class="button button-primary" type="submit">Search flights <span>→</span></button>
+    </form>
+  </section>
+
+  <section class="results-section">
+    <div class="section-heading"><div><span class="eyebrow blue">HANDPICKED FOR YOU</span><h2>Available flights</h2><p class="subheading" id="resultCount">Loading flights…</p></div>
+      <label class="sort-label">Sort by <select id="sortBy"><option value="recommended">Recommended</option><option value="price">Lowest price</option><option value="duration">Shortest journey</option></select></label>
+    </div>
+    <div id="flightList" class="flight-list"><div class="empty-state">Connecting to SkyBook…</div></div>
+  </section>
+
+  <section class="destinations">
+    <div class="section-heading"><div><span class="eyebrow blue">GET INSPIRED</span><h2>Popular destinations</h2></div><span class="muted">A little inspiration for your next trip</span></div>
+    <div class="destination-grid">
+      <article class="destination destination-dubai"><img src="assets/images/dest-dubai.svg" alt="Dubai skyline"><div><span>UNITED ARAB EMIRATES</span><h3>Dubai</h3></div></article>
+      <article class="destination destination-paris"><img src="assets/images/dest-paris.svg" alt="Paris Eiffel Tower"><div><span>FRANCE</span><h3>Paris</h3></div></article>
+      <article class="destination destination-tokyo"><img src="assets/images/dest-tokyo.svg" alt="Tokyo skyline"><div><span>JAPAN</span><h3>Tokyo</h3></div></article>
+      <article class="destination destination-ny"><img src="assets/images/dest-newyork.svg" alt="New York skyline"><div><span>UNITED STATES</span><h3>New York</h3></div></article>
+    </div>
+  </section>
+
+  <section id="bookings" class="bookings-section">
+    <div class="section-heading"><div><span class="eyebrow blue">YOUR TRAVEL DESK</span><h2>Manage a booking</h2><p class="subheading">Use your PNR to look up or cancel a reservation.</p></div></div>
+    <div class="manage-grid">
+      <form id="lookupForm" class="manage-card"><div class="manage-icon">⌕</div><h3>Find your booking</h3><p>Enter the PNR from your confirmation.</p><label>PNR number<input id="lookupPnr" placeholder="e.g. SB7K2Q9" required></label><button class="button button-primary" type="submit">Look up booking →</button><div id="lookupResult" class="inline-result"></div></form>
+      <div class="manage-card recent-card"><div class="manage-icon">▤</div><h3>Recent bookings</h3><p>Active reservations saved on this computer.</p><div id="recentBookings" class="recent-list"><span class="muted">Loading bookings…</span></div></div>
+    </div>
+  </section>
+
+  <section id="how" class="data-section">
+    <div class="section-heading"><div><span class="eyebrow">BEHIND THE JOURNEY</span><h2>Smart data structures.<br><em>Smoother travel.</em></h2></div><p>SkyBook uses core Data Structures concepts to manage flights and reservations.</p></div>
+    <div class="data-grid">
+      <article><span class="data-number">01</span><h3>Vector</h3><p>Stores flight records in one collection so the system can list, filter, and update available seats.</p><span class="complexity">Access: O(1) · Search: O(n)</span></article>
+      <article><span class="data-number">02</span><h3>Hash map</h3><p>Uses each PNR as a key, allowing a booking to be retrieved quickly for lookup or cancellation.</p><span class="complexity">Average lookup: O(1)</span></article>
+      <article><span class="data-number">03</span><h3>Queue</h3><p>Passengers waiting for a full flight are handled in first-in, first-out order.</p><span class="complexity">Enqueue / dequeue: O(1)</span></article>
+      <article><span class="data-number">04</span><h3>Sorting</h3><p>Flight results can be sorted by price or journey duration to help passengers compare options.</p><span class="complexity">Sort: O(n log n)</span></article>
+    </div>
+  </section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">✈</span> SkyBook</a><span>Made for your next journey.</span><span>Data Structures Mini Project</span></footer>
+
+<dialog id="bookingDialog" class="booking-dialog">
+  <form id="bookingForm" method="dialog">
+    <button type="button" class="dialog-close" id="closeDialog" aria-label="Close">×</button>
+    <span class="eyebrow blue">ALMOST THERE</span><h2>Book your flight</h2><p id="selectedFlightSummary" class="muted"></p>
+    <input type="hidden" id="selectedFlightId">
+    <label>Passenger name<input id="passengerName" required maxlength="80" placeholder="Full name"></label>
+    <label>Email address<input id="passengerEmail" required type="email" maxlength="120" placeholder="you@example.com"></label>
+    <label>Seat number<select id="seatNumber" required><option value="">Choose a seat</option><option>1A</option><option>1B</option><option>2A</option><option>2B</option><option>3A</option><option>3B</option><option>4A</option><option>4B</option></select></label>
+    <label>Travel date<input id="bookingDate" type="date" required></label>
+    <button class="button button-primary full-button" type="submit">Confirm reservation →</button>
+    <div id="bookingMessage" class="inline-result"></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/script.js"></script>
+</body>
+</html>

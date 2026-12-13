@@ -1,0 +1,5 @@
+SkyBookServer.exe
+*.obj
+*.o
+.vscode/
+cpp/data/bookings.txt
